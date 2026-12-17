@@ -1,0 +1,17 @@
+
+# Private database backups
+db_backup.sqlite3
+inquest_data.json
+inquest/settings_backup.py
+.env
+db.sqlite3
+staticfiles/
+__pycache__/
+*.py[cod]db.sqlite3
+staticfiles/
+__pycache__/
+*.py[cod]
+db_backup.sqlite3
+inquest_data.json
+inquest/settings_backup.py
+.env

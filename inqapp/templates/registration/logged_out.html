@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Logged out | Inquest{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'matrix/accounts.css' %}">
+{% endblock %}
+{% block content %}
+<section class="iq-account iq-account--compact" aria-labelledby="account-heading">
+  <div class="iq-panel">
+    <p class="eyebrow">Player access</p>
+    <h1 id="account-heading">Logged out</h1>
+    <p class="iq-copy">Your session has ended.</p>
+    <div class="iq-actions">
+      <a class="btn btn-primary" href="{% url 'signin' %}">Log in again</a>
+      <a class="btn btn-outline" href="{% url 'home' %}">Home</a>
+    </div>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'matrix/accounts.js' %}" defer></script>
+{% endblock %}

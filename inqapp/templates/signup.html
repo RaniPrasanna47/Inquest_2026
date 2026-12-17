@@ -1,0 +1,102 @@
+{% extends 'shell.html' %}{% load static %}
+{% block title %}Sign up | Inquest{% endblock %}
+{% block content %}
+<section class="iq-account iq-account--signup" aria-labelledby="account-heading">
+  <div class="iq-panel">
+    <p class="eyebrow">Player registration</p>
+    <h1 id="account-heading">Sign up</h1>
+    {% if preview %}
+      <div class="iq-demo">
+        <p>Local preview. Use sample details only.</p>
+        <a class="btn btn-primary" href="/preview/enter/">Use demo account<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    {% endif %}
+    <form class="iq-form" method="post" action="{% url 'signup' %}"{% if preview %} autocomplete="off"{% endif %}>
+      {% csrf_token %}
+      {% if message or form.non_field_errors %}
+        <div class="iq-error iq-banner" role="alert">{{ message }}{{ form.non_field_errors }}</div>
+      {% endif %}
+      <div class="iq-grid">
+        <div class="iq-field">
+          <label for="id_name">Full name</label>
+          <div class="iq-control">
+            <input type="text" name="name" id="id_name" required maxlength="50"
+              autocomplete="name"
+              value="{{ form.name.value|default_if_none:'' }}"
+              placeholder="Your name"
+              {% if form.name.errors %}aria-invalid="true" aria-describedby="id_name_error"{% endif %}>
+          </div>
+          {% if form.name.errors %}
+            <div id="id_name_error" class="iq-error" role="alert">{{ form.name.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="iq-field">
+          <label for="id_college">College</label>
+          <div class="iq-control">
+            <input type="text" name="college" id="id_college" required maxlength="100"
+              autocomplete="organization"
+              value="{{ form.college.value|default_if_none:'' }}"
+              placeholder="College or university"
+              {% if form.college.errors %}aria-invalid="true" aria-describedby="id_college_error"{% endif %}>
+          </div>
+          {% if form.college.errors %}
+            <div id="id_college_error" class="iq-error" role="alert">{{ form.college.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="iq-field">
+          <label for="id_username">Email address</label>
+          <div class="iq-control">
+            <input type="email" name="username" id="id_username" required maxlength="150" autocapitalize="none" spellcheck="false"
+              autocomplete="email"
+              value="{{ form.username.value|default_if_none:'' }}"
+              placeholder="player@example.com"
+              {% if form.username.errors %}aria-invalid="true" aria-describedby="id_username_error"{% endif %}>
+          </div>
+          {% if form.username.errors %}
+            <div id="id_username_error" class="iq-error" role="alert">{{ form.username.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="iq-field">
+          <label for="id_mobile">Mobile number</label>
+          <div class="iq-control">
+            <input type="tel" name="mobile" id="id_mobile" required inputmode="numeric" pattern="[6789][0-9]{9}" maxlength="10" title="Enter a 10-digit mobile number starting with 6, 7, 8 or 9."
+              autocomplete="tel-national"
+              value="{{ form.mobile.value|default_if_none:'' }}"
+              placeholder="10 digits"
+              {% if form.mobile.errors %}aria-invalid="true" aria-describedby="id_mobile_error"{% endif %}>
+          </div>
+          {% if form.mobile.errors %}
+            <div id="id_mobile_error" class="iq-error" role="alert">{{ form.mobile.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="iq-field">
+          <label for="id_password1">Password</label>
+          <div class="iq-control">
+            <input type="password" name="password1" id="id_password1" required minlength="6"
+              autocomplete="new-password"
+              placeholder="At least 6 characters"
+              {% if form.password1.errors %}aria-invalid="true" aria-describedby="id_password1_error"{% endif %}>
+          </div>
+          {% if form.password1.errors %}
+            <div id="id_password1_error" class="iq-error" role="alert">{{ form.password1.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="iq-field">
+          <label for="id_password2">Confirm password</label>
+          <div class="iq-control">
+            <input type="password" name="password2" id="id_password2" required minlength="6"
+              autocomplete="new-password"
+              placeholder="Repeat password"
+              {% if form.password2.errors %}aria-invalid="true" aria-describedby="id_password2_error"{% endif %}>
+          </div>
+          {% if form.password2.errors %}
+            <div id="id_password2_error" class="iq-error" role="alert">{{ form.password2.errors }}</div>
+          {% endif %}
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Create account</button>
+    </form>
+    <p class="iq-switch">Already registered? <a href="{% url 'signin' %}">Log in</a></p>
+  </div>
+</section>
+{% endblock %}

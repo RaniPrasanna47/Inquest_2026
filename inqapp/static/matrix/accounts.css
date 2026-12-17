@@ -1,0 +1,435 @@
+/* Account screens share the site header, actions and type scale. */
+.iq-account {
+  --iq-gap: clamp(1.25rem, 2.5vh, 2rem);
+  --iq-error: #ff9c91;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  min-height: calc(100svh - var(--header) - var(--footer));
+  padding: clamp(2rem, 5.5vh, 6.5rem) var(--inset);
+  color: var(--text);
+  font-family: var(--body);
+}
+.iq-operative {
+  display: block;
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 59%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -1;
+  mask-image: linear-gradient(90deg, transparent, black 12%);
+}
+.iq-account--signup .iq-operative {
+  width: min(57%, max(49%, 96% - 35rem));
+}
+.iq-panel {
+  width: min(100%, 28.5rem);
+  min-width: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--iq-gap);
+}
+.iq-account--signup,
+.iq-account--compact {
+  --iq-gap: clamp(1rem, 2.1vh, 1.6rem);
+  padding-block: clamp(1.8rem, 4vh, 4rem);
+}
+.iq-account--signup .iq-panel {
+  width: min(100%, 38rem);
+}
+.iq-account--profile .iq-panel {
+  width: min(100%, 33rem);
+}
+.iq-panel :is(p, h1, h2, dd, dt, dl, form, ul) {
+  margin: 0;
+}
+.iq-panel .eyebrow {
+  align-self: flex-start;
+}
+.iq-panel h1 {
+  font: 700 clamp(4.7rem, 7.2vw, 7.5rem) / 0.95 var(--display);
+  text-transform: uppercase;
+  letter-spacing: -0.035em;
+  margin-top: calc(var(--iq-gap) * -0.38);
+  text-wrap: balance;
+}
+.iq-panel h1::after {
+  content: "";
+  display: inline-block;
+  width: 0.32em;
+  height: 0.1em;
+  margin-left: 0.065em;
+  background: var(--green);
+  box-shadow: 0 0 1.25rem #adff2f40;
+  animation: iq-caret 1.2s steps(1) infinite;
+}
+@keyframes iq-caret {
+  65% {
+    opacity: 0.24;
+  }
+}
+.iq-account--compact h1 {
+  font-size: clamp(3.7rem, 5.4vw, 5.25rem);
+  overflow-wrap: anywhere;
+}
+.iq-copy,
+.iq-switch,
+.iq-identity p,
+.iq-demo p {
+  color: var(--muted);
+  font: 500 1rem/1.5 var(--body);
+}
+.iq-demo {
+  display: grid;
+  gap: 0.8rem;
+  padding-bottom: var(--iq-gap);
+  border-bottom: 1px solid var(--line);
+}
+.iq-demo p {
+  font: 400 0.84rem/1.55 var(--mono);
+  text-wrap: pretty;
+}
+.iq-panel .btn {
+  min-height: 3.35rem;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+  white-space: normal;
+  text-align: center;
+}
+.iq-panel :is(a, button, input):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+.iq-panel .btn:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -6px;
+}
+.iq-form,
+.iq-grid,
+.iq-field {
+  display: grid;
+  min-width: 0;
+  align-items: start;
+}
+.iq-form,
+.iq-grid {
+  gap: var(--iq-gap);
+}
+.iq-account--signup .iq-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.25rem;
+}
+.iq-field {
+  gap: 0.5rem;
+}
+.iq-field label,
+.iq-profile dt {
+  font: 500 0.74rem/1.4 var(--mono);
+  color: var(--text);
+  letter-spacing: 0.085em;
+  text-transform: uppercase;
+}
+.iq-control {
+  --cut: 9px;
+  --shape: polygon(0 0, 100% 0, 100% calc(100% - var(--cut)), calc(100% - var(--cut)) 100%, 0 100%);
+  position: relative;
+  clip-path: var(--shape);
+  background: #41493f;
+  transition: background 0.15s;
+  padding: 1px;
+  min-width: 0;
+}
+.iq-control input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  border-radius: 0;
+  color: var(--text);
+  background: #0c100d;
+  caret-color: var(--green);
+  font: 400 1rem/1.4 var(--body);
+  clip-path: var(--shape);
+  min-height: 3.15rem;
+  padding: 0.77rem 1rem;
+  border: none;
+  box-sizing: border-box;
+  color-scheme: dark;
+}
+.iq-control input::placeholder {
+  opacity: 1;
+  color: #909c93;
+}
+.iq-control:has([aria-invalid="true"]),
+.iq-control:has(input:user-invalid) {
+  background: var(--iq-error);
+}
+.iq-control:focus-within {
+  background: var(--green);
+}
+.iq-control input:focus-visible {
+  outline: none;
+  background: #10170f;
+}
+.iq-field:focus-within label {
+  color: var(--green);
+}
+.iq-control input.iq-secret {
+  padding-right: 3.3rem;
+}
+.iq-secret::-ms-reveal {
+  display: none;
+}
+.iq-control .iq-peek {
+  position: absolute;
+  inset: 1px 1px 1px auto;
+  width: 3rem;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+  padding: 0;
+  transition: color 0.18s;
+  cursor: pointer;
+}
+.iq-control .iq-peek:focus-visible {
+  outline-offset: -6px;
+}
+.iq-peek:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  color: var(--green);
+}
+.iq-peek svg {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+.iq-peek[aria-pressed="false"] .iq-strike {
+  display: none;
+}
+.iq-peek[aria-pressed="true"] circle {
+  opacity: 0;
+}
+.iq-error {
+  color: var(--iq-error);
+  font: 500 0.9rem/1.5 var(--body);
+  overflow-wrap: anywhere;
+}
+.iq-error ul {
+  list-style: none;
+  padding: 0;
+}
+.iq-banner {
+  border-left: 2px solid currentColor;
+  padding-left: 0.9rem;
+}
+.iq-switch {
+  text-align: center;
+  font-size: 0.96rem;
+}
+.iq-switch a,
+.iq-forgot,
+.iq-profile-links :is(a, button) {
+  color: var(--green);
+  background: transparent;
+  padding: 0;
+  font: 500 0.95rem/1.45 var(--body);
+  border: 0;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+.iq-forgot {
+  justify-self: end;
+  margin-top: -0.65rem;
+}
+.iq-switch a {
+  margin-left: 0.15em;
+}
+.iq-switch a:hover,
+.iq-forgot:hover,
+.iq-profile-links :is(a, button):hover {
+  text-decoration: underline;
+}
+.iq-actions,
+.iq-profile-links {
+  display: flex;
+  gap: 0.8rem;
+  align-items: center;
+}
+.iq-actions .btn {
+  flex: 1;
+  min-width: 0;
+}
+.iq-profile-links {
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+.iq-profile-links button {
+  color: var(--muted);
+}
+.iq-profile {
+  margin: 0.25rem 0;
+}
+.iq-identity {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.iq-identity div,
+.iq-profile dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.iq-identity h2 {
+  font: 700 clamp(1.45rem, 3vw, 2rem)/1.2 var(--display);
+  letter-spacing: -0.03em;
+}
+.iq-avatar {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  aspect-ratio: 1;
+  color: var(--ink);
+  font: 700 2.2rem/1 var(--display);
+  background: var(--green);
+  clip-path: polygon(0 14%, 14% 0, 100% 0, 100% 86%, 86% 100%, 0 100%);
+}
+.iq-profile dl {
+  border-top: 1px solid var(--line);
+}
+.iq-profile dl div {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  border-bottom: 1px solid var(--line);
+  padding-block: 1rem;
+}
+.iq-profile dt {
+  color: var(--muted);
+}
+.iq-profile dd {
+  font: 500 1rem/1.4 var(--body);
+  text-align: right;
+}
+.iq-profile .iq-score {
+  font: 700 2.25rem/1 var(--display);
+  color: var(--green);
+}
+@media (max-width: 1200px) {
+  .iq-account {
+    padding-inline: 6vw;
+  }
+  .iq-account--signup .iq-panel {
+    width: min(100%, 34rem);
+  }
+}
+@media (max-width: 940px) {
+  .iq-account {
+    padding-inline: 5vw;
+  }
+  .iq-operative, .iq-account--signup .iq-operative {
+    width: 52%;
+  }
+  .iq-account--signup .iq-panel { width: min(47vw, 32rem); }
+  .iq-account:not(.iq-account--signup) .iq-panel { width: min(44vw, 28.5rem); }
+}
+@media (min-width: 741px) and (max-height: 820px) {
+  .iq-account {
+    padding-block: 1.25rem;
+    --iq-gap: 0.875rem;
+  }
+  .iq-panel h1 {
+    font-size: 4.5rem;
+  }
+  .iq-account--compact h1 {
+    font-size: 3.6rem;
+  }
+  .iq-control input {
+    min-height: 2.85rem;
+    padding-block: 0.64rem;
+  }
+  .iq-panel .btn {
+    min-height: 3rem;
+    padding-block: 0.86rem;
+  }
+  .iq-field {
+    gap: 0.38rem;
+  }
+}
+@media (min-width: 741px) and (max-width: 940px) {
+  .iq-account--signup input { padding-inline: .625rem; font-size: .875rem; }
+  .iq-account--signup input.iq-secret { padding-right: 2.6rem; }
+  .iq-account--signup input::placeholder { text-overflow: ellipsis; }
+}
+@media (max-width: 740px) {
+  .iq-account {
+    --iq-gap: 1.15rem;
+    align-items: start;
+    justify-items: center;
+    padding: clamp(2.5rem, 8vw, 4rem) max(5.5vw, 1.15rem) 3.75rem;
+  }
+  .iq-operative, .iq-account--signup .iq-operative {
+    top: 0;
+    height: clamp(230px, 72vw, 320px);
+    width: min(84%, 400px);
+    mask-image: linear-gradient(to bottom, black 82%, transparent 100%), linear-gradient(90deg, transparent, black 15%);
+    mask-composite: intersect;
+  }
+  .iq-account .iq-panel, .iq-account:not(.iq-account--signup) .iq-panel { width: min(100%, 32rem); }
+  .iq-account .iq-panel :is(h1,.eyebrow) { text-shadow: 0 1px 10px #030603, 0 1px 18px #030603; }
+  .iq-account--compact .iq-operative { opacity: .24; }
+  .iq-account:not(.iq-account--compact) { padding-top: clamp(1.25rem, 5vw, 2.5rem); }
+  .iq-account:not(.iq-account--compact) .iq-operative + .iq-panel h1 {
+    margin-bottom: clamp(95px, 37vw, 170px);
+  }
+  .iq-panel {
+    width: min(100%, 32rem);
+  }
+  .iq-panel h1 {
+    font-size: clamp(3.35rem, 13.5vw, 5.25rem);
+  }
+  .iq-account--compact h1 {
+    font-size: clamp(2.5rem, 10.5vw, 3.75rem);
+  }
+  .iq-panel .btn {
+    min-height: 3.15rem;
+  }
+}
+@media (max-width: 550px) {
+  .iq-account--signup .iq-grid {
+    grid-template-columns: 1fr;
+    row-gap: 0.95rem;
+  }
+  .iq-actions {
+    flex-direction: column;
+  }
+  .iq-actions .btn {
+    flex: auto;
+  }
+  .iq-demo p {
+    font-size: 0.8rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .iq-panel h1::after {
+    animation: none;
+  }
+  .iq-control,
+  .iq-peek {
+    transition: none;
+  }
+}
+@media (forced-colors: active) {
+  .iq-control {
+    border: 1px solid CanvasText;
+  }
+  .iq-control input:focus-visible {
+    outline: solid 2px Highlight;
+    outline-offset: -4px;
+  }
+}

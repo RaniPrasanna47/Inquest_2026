@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 873 151">
+  <defs>
+    <g id="type" transform="translate(32 5) skewX(-11)" fill-rule="evenodd">
+      <path d="M0 0H43V128H0Z"/>
+      <path d="M54 0H94L144 66V0H182V128H146L92 57V128H54Z"/>
+      <path d="M216 0H309L329 20V107L308 128H214L194 108V21ZM235 32V96H287V32Z"/>
+      <path d="M340 0H381V95H429V0H470V106L448 128H362L340 106Z"/>
+      <path d="M482 0H599L592 31H522V49H583V77H522V97H596V128H482Z"/>
+      <path d="M625 0H731L724 32H647V48L708 52L727 70V107L706 128H601L608 96H686V80L625 76L606 58V19Z"/>
+      <path d="M738 0H840V34H809V128H766V34H731Z"/>
+    </g>
+    <clipPath id="slices">
+      <path d="M8 21H310V22H8ZM300 35H839V39H300ZM0 72H425V75H0ZM528 99H846V100H528ZM0 118H590V120H0Z"/>
+    </clipPath>
+    <mask id="etch">
+      <path fill="white" d="M0 0H873V151H0Z"/>
+      <path fill="black" d="M68 18h61v1.6H68ZM298 36h69v3h-69ZM620 34h170v2H620ZM0 72H409V75H0ZM535 98h230v2H535ZM410 117h112v2H410ZM0 113H28V116H0ZM790 60H880V62H790ZM216 92H271L325 144H264Z"/>
+    </mask>
+  </defs>
+  <g mask="url(#etch)">
+    <use xlink:href="#type" fill="#f3f6eb"/>
+    <g clip-path="url(#slices)"><use xlink:href="#type" x="11" fill="#adff2f"/></g>
+  </g>
+  <path fill="#adff2f" d="M250 83L286 83 341 145H303Z"/>
+  <path fill="#f3f6eb" d="M3 72H92V75H3ZM146 73H234V75H146ZM322 36H391V39H322ZM517 98H605V100H517ZM621 34H668V36H621ZM793 34H858V36H793Z"/>
+  <path fill="#adff2f" d="M16 114H36V116H16ZM104 18H161V19H104ZM731 65H810V67H731ZM418 118H495V119H418ZM275 140H312V142H275ZM532 10H570V11H532Z"/>
+</svg>

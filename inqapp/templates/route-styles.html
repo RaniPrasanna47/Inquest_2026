@@ -1,0 +1,6 @@
+{% load static %}
+<link data-view="club" rel="stylesheet" href="{% static 'club/style.css' %}?v=6"{% if inner %} media="not all"{% endif %}>
+<link data-view="club" rel="stylesheet" href="{% static 'club/edition.css' %}?v=6"{% if inner %} media="not all"{% endif %}>
+<link data-view="inner" rel="stylesheet" href="{% static 'matrix/system.css' %}"{% if not inner %} media="not all"{% endif %}>
+<link data-view="inner" rel="stylesheet" href="{% static 'matrix/console.css' %}"{% if not inner %} media="not all"{% endif %}>
+<link data-view="inner" rel="stylesheet" href="{% static 'matrix/accounts.css' %}?v=6"{% if not inner %} media="not all"{% endif %}>

@@ -1,0 +1,31 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#060805">
+  <meta name="description" content="Inquest, the online treasure hunt by the Centre for Cognitive Activities at NIT Durgapur. Follow the clues, unlock levels and climb the leaderboard.">
+  {% if preview %}<meta name="robots" content="noindex,nofollow">{% endif %}
+  <title>{% block title %}Inquest{% endblock %} · CCA NIT Durgapur</title>
+  <link rel="icon" type="image/svg+xml" href="{% static 'matrix/mark.svg' %}">
+  <link rel="preload" href="{% static 'matrix/fonts/chakra-petch-700.woff2' %}" as="font" crossorigin>
+  <link rel="preload" href="{% static 'matrix/fonts/ibm-plex-mono-500.woff2' %}" as="font" crossorigin>
+  <link rel="stylesheet" href="{% static 'matrix/system.css' %}">
+  {% block styles %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'club/frame.css' %}?v=5">
+  <script type="module" src="{% static 'club/event.js' %}?v=6"></script>
+  <script defer src="{% static 'matrix/system.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</head>
+<body class="{% block body_class %}inner-page{% endblock %}" {% if preview %}data-preview{% endif %}>
+  {% include "icons.html" %}
+  <a class="skip" href="#main">Skip to content</a>
+  <canvas class="ambient" aria-hidden="true"></canvas>
+  <canvas class="rain" aria-hidden="true"></canvas>
+  {% include "frame-nav.html" %}
+  <main id="main">{% block content %}{% endblock %}</main>
+  {% include "frame-footer.html" %}
+  {% block overlays %}{% endblock %}
+  <div class="wipe" aria-hidden="true"></div>
+</body>
+</html>

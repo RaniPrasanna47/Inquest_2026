@@ -1,0 +1,67 @@
+{% extends 'shell.html' %}{% load static %}
+{% block title %}Log in | Inquest{% endblock %}
+{% block content %}
+<section class="iq-account iq-account--login" aria-labelledby="account-heading">
+  <div class="iq-panel">
+    <p class="eyebrow">Player access</p>
+    <h1 id="account-heading">Log in</h1>
+    {% if preview %}
+      <div class="iq-demo">
+        <p>Local preview. Use sample details only.</p>
+        <a class="btn btn-primary" href="/preview/enter/">Use demo account<svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    {% endif %}
+    <form class="iq-form" method="post" action="{% if request.resolver_match.url_name == 'login' %}{{ request.path }}{% else %}{% url 'signin' %}{% endif %}"{% if preview %} autocomplete="off"{% endif %}>
+      {% csrf_token %}
+      {% if form.errors %}
+    <div class="iq-error iq-banner" role="alert">
+        {{ form.non_field_errors }}
+    </div>
+{% endif %}
+      {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+      <div class="iq-grid">
+        <div class="iq-field">
+          <label for="id_email">Email address</label>
+          <div class="iq-control">
+            <input
+    type="email"
+    name="username"
+    id="id_username"
+    required
+    autocapitalize="none"
+    spellcheck="false"
+    autocomplete="username"
+    value="{{ form.username.value|default:'' }}"
+    placeholder="player@example.com"
+    {% if form.username.errors %}
+        aria-invalid="true"
+        aria-describedby="id_username_error"
+    {% endif %}
+>
+    </div>
+          {% if form.email.errors or form.username.errors %}
+            <div id="id_email_error" class="iq-error" role="alert">{{ form.email.errors }}{{ form.username.errors }}</div>
+          {% endif %}
+        </div>
+        <div class="iq-field">
+         <label for="id_username">Email address</label>
+          <div class="iq-control">
+            <input type="password" name="password" id="id_password" required
+              autocomplete="current-password"
+              placeholder="Enter password"
+              {% if form.password.errors %}aria-invalid="true" aria-describedby="id_password_error"{% endif %}>
+          </div>
+          {% if form.username.errors %}
+    <div id="id_username_error" class="iq-error" role="alert">
+        {{ form.username.errors }}
+    </div>
+{% endif %}
+        </div>
+      </div>
+      <a class="iq-forgot" href="{% url 'password_reset' %}">Forgot password?</a>
+      <button type="submit" class="btn btn-primary">Log in</button>
+    </form>
+    <p class="iq-switch">New to Inquest? <a href="{% url 'signup' %}">Sign up</a></p>
+  </div>
+</section>
+{% endblock %}

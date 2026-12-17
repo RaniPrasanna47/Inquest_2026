@@ -1,0 +1,56 @@
+{% extends 'console.html' %}{% load static %}
+{% block title %}{% if completed %}Hunt complete{% else %}Level {{ level }}{% endif %} · Inquest{% endblock %}
+{% block scripts %}<script defer src="{% static 'matrix/signal.js' %}"></script>{% endblock %}
+{% block content %}
+<div class="console hunt">
+  <section class="clue" aria-labelledby="clue-title">
+    <div class="eyebrow"><span class="slashes"></span>{% if preview %}Practice hunt{% else %}Inquest{% endif %} <i></i> {{ n }} solved</div>
+    {% if completed %}
+      <h1 id="clue-title" class="screen-title" data-cue="success">Hunt <span>complete</span></h1>
+      <p class="riddle">You cracked all {{ total }} clues. Your score is on the leaderboard.</p>
+      <div class="end-links">
+        <a href="{% url 'leaderboard' %}" class="btn btn-primary">Leaderboard <svg class="ic"><use href="#medal"/></svg></a>
+        {% if preview %}<a href="/preview/restart/" class="btn btn-outline">Play again</a>{% endif %}
+      </div>
+    {% else %}
+      <h1 id="clue-title" class="screen-title">Level <span>{{ level|stringformat:"02d" }}</span>{% if total %}<small>/ {{ total|stringformat:"02d" }}</small>{% endif %}</h1>
+      {% if flash == 'Correct Answer' %}<div class="feedback" role="status" data-cue="success">Correct answer. Level unlocked.</div>{% endif %}
+      {% if question.question %}<p class="riddle">{{ question.question|linebreaksbr }}</p>{% endif %}
+      {% if question.image %}
+        <button type="button" data-dialog="image-clue" class="media-clue"><img src="{{ question.image.url }}" alt="Image clue for level {{ level }}. Open full size."><span>Enlarge image <svg class="ic"><use href="#diagonal"/></svg></span></button>
+      {% endif %}
+      {% if question.audio_question %}
+        <audio controls class="audio-clue" preload="metadata" src="{{ question.audio_question.url }}">Audio clue</audio>
+      {% endif %}
+      <form class="reply" method="post" action="{% url 'inquest' %}">
+        {% csrf_token %}
+        <label for="answer">Your answer</label>
+        <div class="reply-row">
+          <input type="text" id="answer" name="answer" required maxlength="50" placeholder="Answer here" autocorrect="off" autocapitalize="off" autocomplete="off" spellcheck="false" {% if flash == 'Try Harder' %}aria-invalid="true" aria-describedby="retry"{% endif %}>
+          <button class="btn btn-primary" type="submit">Submit <svg class="ic"><use href="#arrow"/></svg></button>
+        </div>
+        {% if flash == 'Try Harder' %}<div id="retry" class="feedback negative" role="alert" data-cue="error">That’s not it. Try again, there’s no attempt limit.</div>{% endif %}
+      </form>
+      <div class="tools">
+        <details><summary><svg class="ic"><use href="#eye"/></svg><span>Hint</span></summary>
+        <p>{{ question.message|default:"No hint has been released for this level yet." }}</p></details>
+        <button data-dialog="instructions" type="button"><svg class="ic"><use href="#book"/></svg>How to play</button>
+      </div>
+    {% endif %}
+  </section>
+  <div class="signal" aria-hidden="true">
+    <canvas id="signal-art" data-index="{{ level|default:1 }}"></canvas>
+    <span>IQ / {{ level|stringformat:"02d" }}</span>
+    <i></i><i></i><i></i><i></i>
+  </div>
+</div>
+{% endblock %}
+{% block overlays %}
+  {% include "instructions.html" %}
+  {% if question.image %}
+  <dialog class="overlay lightbox" id="image-clue" aria-label="Full image clue">
+    <button type="button" class="close-modal" aria-label="Close image" data-close autofocus><svg class="ic"><use href="#close"/></svg></button>
+    <img src="{{ question.image.url }}" alt="Full image clue for level {{ level }}">
+  </dialog>
+  {% endif %}
+{% endblock %}

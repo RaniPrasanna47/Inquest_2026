@@ -1,0 +1,33 @@
+{% extends 'shell.html' %}{% load static %}
+{% block title %}Leaderboard · Inquest{% endblock %}
+{% block content %}
+<section class="console rankings" aria-labelledby="rank-heading">
+  <div class="eyebrow"><span class="slashes"></span>Inquest / {% if preview %}Practice standings{% else %}Standings{% endif %}</div>
+  <div class="rank-top">
+    <h1 class="screen-title" id="rank-heading">Leader<span>board</span></h1>
+    <span class="player-count"><svg class="ic"><use href="#player"/></svg>{{ participants.paginator.count }} players</span>
+  </div>
+  <table>
+    <thead><tr><th scope="col">Rank</th><th scope="col">Player</th><th scope="col">College</th><th scope="col">Score</th></tr></thead>
+    <tbody>
+      {% for participant in participants %}
+      {% with place=forloop.counter|add:lists %}
+      <tr class="{% if place <= 3 %}top-three{% endif %}{% if user.is_authenticated and user.pk == participant.pk %} self{% endif %}">
+        <td>{{ place|stringformat:"02d" }}{% if place <= 3 %}<svg class="ic"><use href="#medal"/></svg>{% endif %}</td>
+        <th scope="row">{{ participant.name }}{% if user.is_authenticated and user.pk == participant.pk %}<small>You</small>{% endif %}<span class="mobile-college">{{ participant.college }}</span></th>
+        <td>{{ participant.college }}</td>
+        <td>{{ participant.score }}</td>
+      </tr>
+      {% endwith %}
+      {% empty %}
+      <tr><td colspan="4">The first player to join will appear here.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <nav class="pager" aria-label="Leaderboard pages">
+    {% if participants.has_previous %}<a class="btn btn-outline" href="?page={{ participants.previous_page_number }}"><svg class="ic"><use href="#arrow"/></svg>Previous</a>{% endif %}
+    <span>Page {{ participants.number }} of {{ participants.paginator.num_pages }}</span>
+    {% if participants.has_next %}<a class="btn btn-outline" href="?page={{ participants.next_page_number }}">Next<svg class="ic"><use href="#arrow"/></svg></a>{% endif %}
+  </nav>
+</section>
+{% endblock %}

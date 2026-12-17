@@ -1,0 +1,9 @@
+{% load static %}<article class="organizer">
+  <div class="headshot"><img src="{% static portrait %}" alt=""><span>{{ number }} /</span></div>
+  <h2>{{ name }}</h2>
+  <div class="socials">
+    <a href="https://www.linkedin.com/in/{{ linkedin }}" rel="noopener noreferrer" target="_blank" aria-label="{{ name }} on LinkedIn"><svg class="ic"><use href="#linkedin"/></svg></a>
+    {% if instagram %}<a href="https://www.instagram.com/{{ instagram }}/" rel="noopener noreferrer" target="_blank" aria-label="{{ name }} on Instagram"><svg class="ic"><use href="#instagram"/></svg></a>{% endif %}
+    {% if github %}<a href="https://github.com/{{ github }}" rel="noopener noreferrer" target="_blank" aria-label="{{ name }} on GitHub"><svg class="ic"><use href="#github"/></svg></a>{% endif %}
+  </div>
+</article>

@@ -1,0 +1,31 @@
+{% extends 'shell.html' %}{% load static %}
+{% block title %}INQUEST · WDCT × CCA{% endblock %}
+{% block styles %}{% include 'route-styles.html' with inner=False %}{% endblock %}
+{% block body_class %}experience{% endblock %}
+{% block gate %}inert{% endblock %}
+{% block view %}{% endblock %}
+{% block entry %}
+  <div id="entry">
+    <canvas id="aperture" aria-hidden="true"></canvas>
+    <div class="reticle" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="time">NIT Durgapur<span id="date"></span></div>
+    <div class="time clock"><time id="local-time"></time><span id="zone"></span></div>
+    <div class="gate">
+      <div class="byline">CCA <b>×</b> WDCT <span>present</span></div>
+      <h1 id="brand"><img src="{% static 'matrix/inquest.svg' %}" alt="Inquest" draggable="false"><span class="scan-ink" aria-hidden="true"></span></h1>
+      <p class="event-kind">Online treasure hunt</p>
+      <div class="prompt">
+        <button id="enter" class="button primary" aria-label="Enter with sound"><span data-fx>Enter with sound</span><b>→</b></button>
+        <button id="muted"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L12 5V19L7 15H3ZM16 9L22 15M16 15L22 9"/></svg>Enter without sound</button>
+      </div>
+    </div>
+    <div class="terminal" aria-hidden="true">
+      <div id="cmd">wdct@cca:~$ ./inquest</div>
+      <div id="meter"></div>
+      <div id="status"></div>
+    </div>
+    <div class="mark-pair" aria-hidden="true"><img src="{% static 'img/NEW-CCA-Logo_Colored.png' %}" alt=""><img src="{% static 'img/WDCT_logo_white.png' %}" alt=""></div>
+    <noscript>Enable JavaScript for the interactive scene. <a href="{% url 'signin' %}">Log in</a> or <a href="{% url 'leaderboard' %}">check scores</a>.</noscript>
+  </div>
+{% endblock %}
+{% block stage %}{% include 'event-stage.html' %}{% endblock %}

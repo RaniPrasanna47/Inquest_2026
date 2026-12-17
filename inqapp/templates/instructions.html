@@ -1,0 +1,16 @@
+<dialog id="instructions" aria-labelledby="guide-heading" class="overlay">
+  <div class="overlay-body">
+    <button type="button" class="close-modal" aria-label="Close" data-close autofocus><svg class="ic"><use href="#close"/></svg></button>
+    <div class="eyebrow"><span class="slashes"></span>Inquest / Field guide</div>
+    <h2 id="guide-heading">How to play</h2>
+    <p>Inquest is CCA’s annual online treasure hunt at NIT Durgapur. Each answer unlocks the next clue.</p>
+    <ol class="guide">
+      <li><div><strong>Search the web</strong>Clues can be text, images or audio. Look for connections, research what you find and use hints when available.</div></li>
+      <li><div><strong>Keep trying</strong>Enter your answer to advance. You have unlimited attempts, with no penalty for a wrong guess.</div></li>
+      <li><div><strong>Keep clues private</strong>Posting questions or answers on social media will disqualify you. Ask the <a href="{% url 'contact' %}">event heads</a> if you need help.</div></li>
+      <li><div><strong>Climb the leaderboard</strong>Each solved level earns a point. The first player to reach a score wins the tie. The top three players earn prizes.</div></li>
+    </ol>
+    {% if preview %}<p class="preview-caption">Local preview · Try three practice clues. No registration or prizes.</p>{% endif %}
+    <button class="btn btn-primary" type="button" data-close>Got it<svg class="ic"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>

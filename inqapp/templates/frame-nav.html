@@ -1,0 +1,25 @@
+{% load static %}
+<header class="mast">
+  <div class="mast-row">
+    <a class="word-link" href="{% url 'home' %}#/" aria-label="Inquest home"><img src="{% static 'matrix/inquest.svg' %}" alt="Inquest"></a>
+    <nav class="navigation" id="navigation" aria-label="Main navigation">
+      {% with current=request.resolver_match.url_name %}
+      <a href="{% url 'home' %}#/" data-fx>Event</a>
+      <a href="{% url 'home' %}#/club" data-fx>Club</a>
+      <a href="{% url 'home' %}#/about" data-fx>About</a>
+      <a data-destination="rankings" href="{% url 'leaderboard' %}" data-fx {% if current == 'leaderboard' %}aria-current="page"{% endif %}>Leaderboard</a>
+      <a data-destination="contacts" href="{% url 'contact' %}" data-fx {% if current == 'contact' %}aria-current="page"{% endif %}>Contact</a>
+      {% endwith %}
+    </nav>
+    <div class="entry-links">
+      {% if user.is_authenticated %}
+        <a class="text-link" href="{% url 'profile' %}">{{ user.name|default:"Profile"|truncatechars:14 }}</a>
+        <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="access" type="submit"><span data-fx>Log out</span></button></form>
+      {% else %}
+        <a class="text-link" data-destination="login" href="{% url 'signin' %}" data-fx>Log in</a>
+        <a class="access" data-destination="signup" href="{% url 'signup' %}"><span data-fx>Sign up</span> ↗</a>
+      {% endif %}
+    </div>
+    <button type="button" class="menu-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="navigation"><i></i><i></i></button>
+  </div>
+</header>

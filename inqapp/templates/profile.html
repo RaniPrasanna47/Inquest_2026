@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Player profile | Inquest{% endblock %}
+{% block styles %}
+<link rel="stylesheet" href="{% static 'matrix/accounts.css' %}">
+{% endblock %}
+{% block content %}
+<section class="iq-account iq-account--profile" aria-labelledby="account-heading">
+  <div class="iq-panel">
+    <p class="eyebrow">Player access</p>
+    <h1 id="account-heading">Profile</h1>
+    {% if user.is_authenticated %}
+      <div class="iq-profile">
+        <div class="iq-identity">
+          <span class="iq-avatar" aria-hidden="true">{% firstof user.profile.name|first|upper user.username|first|upper '?' %}</span>
+          <div>
+            <h2>{% firstof user.profile.name user.username %}</h2>
+            {% if user.profile.college %}<p>{{ user.profile.college }}</p>{% endif %}
+          </div>
+        </div>
+        <dl>
+          <div><dt>Score</dt><dd class="iq-score">{{ score }}</dd></div>
+          <div><dt>Email</dt><dd>{% firstof user.email user.username %}</dd></div>
+          {% if user.profile.mobile %}<div><dt>Mobile</dt><dd>{{ user.profile.mobile }}</dd></div>{% endif %}
+        </dl>
+      </div>
+      <div class="iq-actions">
+        <a class="btn btn-primary" href="{% url 'inquest' %}">{% if user.score %}Continue hunt{% else %}Start hunt{% endif %}</a>
+        <a class="btn btn-outline" href="{% url 'leaderboard' %}">Leaderboard</a>
+      </div>
+      <div class="iq-profile-links">
+        <a href="{% url 'password_change' %}">Change password</a>
+        <form method="post" action="{% url 'logout' %}">
+          {% csrf_token %}
+          <button type="submit">Log out</button>
+        </form>
+      </div>
+    {% else %}
+      <p class="iq-copy">Log in to see your score and player details.</p>
+      <a class="btn btn-primary" href="{% url 'signin' %}">Log in</a>
+    {% endif %}
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'matrix/accounts.js' %}" defer></script>
+{% endblock %}

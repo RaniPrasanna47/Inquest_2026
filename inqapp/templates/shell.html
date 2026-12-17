@@ -1,0 +1,38 @@
+{% load static %}<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#030603">
+  <title>{% block title %}INQUEST{% endblock %} · CCA NIT Durgapur</title>
+  <meta name="description" content="An online treasure hunt by CCA, NIT Durgapur. Play INQUEST and meet the Web, Design and Creative Team.">
+  {% if preview %}<meta name="robots" content="noindex,nofollow">{% endif %}
+  <link rel="icon" type="image/svg+xml" href="{% static 'matrix/mark.svg' %}">
+  <link rel="preload" href="{% static 'club/fonts/Nohemi-SemiBold.woff2' %}" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="{% static 'club/fonts/PlexMono.woff2' %}" as="font" type="font/woff2" crossorigin>
+  {% block styles %}{% include 'route-styles.html' with inner=True %}{% endblock %}
+  <link rel="stylesheet" href="{% static 'club/frame.css' %}?v=6">
+  <link rel="stylesheet" href="{% static 'club/routes.css' %}?v=6">
+  <script defer src="{% static 'matrix/system.js' %}"></script>
+  <script defer src="{% static 'matrix/accounts.js' %}?v=6"></script>
+  <script type="module" src="{% static 'club/main.js' %}?v=6"></script>
+</head>
+<body class="{% block body_class %}inner-page entered{% endblock %}" data-shell {% if preview %}data-preview{% endif %}>
+  {% include 'icons.html' %}
+  <canvas id="world" aria-hidden="true"></canvas>
+  <canvas class="rain" aria-hidden="true"></canvas>
+  {% block entry %}{% endblock %}
+  <div id="ui" {% block gate %}{% endblock %}>
+    <a class="skip" href="#page">Skip to content</a>
+    {% include 'frame-nav.html' %}
+    <main id="page" tabindex="-1">{% block view %}<div id="main">{% block content %}{% endblock %}</div>{% endblock %}</main>
+    <div id="progress" aria-hidden="true"><span></span><i></i></div>
+    {% include 'frame-footer.html' %}
+  </div>
+  <template id="stage">{% block stage %}{% endblock %}</template>
+  {% include 'instructions.html' %}
+  <div id="notes" aria-hidden="true"></div>
+  <div id="cursor" aria-hidden="true"><i></i><b></b></div>
+  <div class="wipe" aria-hidden="true"></div>
+</body>
+</html>

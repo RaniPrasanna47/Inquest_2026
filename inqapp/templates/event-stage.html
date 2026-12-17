@@ -1,0 +1,35 @@
+{% load static %}
+<section class="hero briefing" aria-label="Inquest">
+  <div class="event-meta id">
+    <div class="stamp"><img src="{% static 'img/NEW-CCA-Logo_Colored.png' %}" alt="CCA"><img src="{% static 'img/WDCT_logo_white.png' %}" alt="WDCT"></div>
+    <div>INQUEST<span>Online treasure hunt</span></div>
+  </div>
+  <h1></h1>
+  {% if started == False or timeleft %}
+  <div class="counter" {% if started == False %}data-start="{{ starttime }}"{% else %}data-seconds="{{ timeleft }}"{% endif %}>
+    <div class="count-label"><i></i>Hunt {% if started == False %}starts{% else %}ends{% endif %} in</div>
+    <div class="digits" role="timer">
+      <div><span data-unit>00</span>Days</div><b>:</b><div><span data-unit>00</span>Hours</div><b>:</b>
+      <div><span data-unit>00</span>Mins</div><b>:</b><div><span data-unit>00</span>Secs</div>
+    </div>
+  </div>
+  {% else %}
+  <div class="counter"><div class="count-label"><i></i>Event status</div><strong>{{ message|default:'Welcome to Inquest' }}</strong></div>
+  {% endif %}
+  <div class="event-actions">
+    {% if message == 'Event ended!' or message == 'Thank you all!' %}
+      <a class="button primary" href="{% url 'leaderboard' %}"><span data-fx>Leaderboard</span><b>→</b></a>
+    {% elif preview %}
+      <a class="button primary" href="{% url 'inquest' %}"><span data-fx>{% if user.score %}Resume hunt{% else %}Enter hunt{% endif %}</span><b>→</b></a>
+    {% elif started == False and user.is_authenticated %}
+      <a class="button primary" href="{% url 'profile' %}"><span data-fx>My profile</span><b>→</b></a>
+    {% elif started == False %}
+      <a class="button primary" href="{% url 'signup' %}"><span data-fx>Register now</span><b>→</b></a>
+    {% elif user.is_authenticated %}
+      <a class="button primary" href="{% url 'inquest' %}"><span data-fx>Enter hunt</span><b>→</b></a>
+    {% else %}
+      <a class="button primary" href="{% url 'signin' %}"><span data-fx>Log in to play</span><b>→</b></a>
+    {% endif %}
+    <button class="button" type="button" data-dialog="instructions"><span data-fx>How to play</span><b>+</b></button>
+  </div>
+</section>

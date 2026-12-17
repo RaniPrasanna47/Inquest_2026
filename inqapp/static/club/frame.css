@@ -1,0 +1,481 @@
+/* The same navigation and sound control on event and club pages. */
+@font-face {
+  font-family: ClubMono;
+  src: url(fonts/PlexMono.woff2);
+  font-display: swap;
+}
+@font-face {
+  font-family: Nohemi;
+  src: url(fonts/Nohemi-SemiBold.woff2);
+  font-weight: 600;
+  font-display: swap;
+}
+:root {
+  --header: clamp(64px, 5.5vw, 100px);
+  --footer: 0px;
+  --green: #adff2f;
+  --edge: clamp(19px, 2.1vw, 56px);
+  --mono: ClubMono, monospace;
+  --accent: #adff2f;
+}
+body .mast,
+body #side,
+body #sound {
+  font: 400 clamp(11px, 0.82vw, 16px)/1.25 var(--mono);
+  letter-spacing: 0.045em;
+  text-transform: uppercase;
+  pointer-events: auto;
+}
+body .mast {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 12;
+  border: 0;
+  padding: env(safe-area-inset-top) var(--edge) 0;
+  display: flex;
+  height: var(--header);
+  background: transparent;
+}
+body.inner-page {
+  --inset: max(7vw, (100vw - 1520px)/2);
+  background: radial-gradient(ellipse at 78% 40%, #8bff1317, transparent 48%), #030603;
+}
+body.inner-page .ambient {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: -2;
+  mix-blend-mode: screen;
+  opacity: 0.88;
+}
+body.inner-page .ambient.alt,
+body.inner-page.flat .ambient:not(.alt) { display: none; }
+body.inner-page.flat .ambient.alt { display: block; }
+body.inner-page .mast {
+  position: sticky;
+  top: 0;
+  background: #030603e5;
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #b8ff6720;
+}
+body.inner-page #main {
+  min-height: calc(100svh - var(--header) - var(--footer));
+}
+body .mast-row {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2.2vw;
+  position: relative;
+  pointer-events: auto;
+}
+.word-link {
+  width: clamp(102px, 9.8vw, 224px);
+  display: block;
+  flex: none;
+  padding: 10px 0;
+}
+.word-link img {
+  width: 100%;
+  display: block;
+}
+body .mast .navigation,
+body .mast .entry-links,
+body .entry-links form,
+body .entry-links .access {
+  font: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+}
+body .mast .navigation,
+body .mast .entry-links {
+  display: flex;
+  align-items: center;
+  position: static;
+  transform: none;
+  gap: clamp(18px, 3vw, 99px);
+  padding: 0;
+  width: auto;
+  pointer-events: auto;
+}
+body .mast .navigation {
+  flex: 1;
+  justify-content: center;
+  gap: clamp(18px, 3.4vw, 80px);
+}
+body .mast .entry-links {
+  gap: 1.65vw;
+  flex: none;
+}
+body .mast .navigation a,
+.mast .text-link,
+.mast .access {
+  display: flex;
+  align-items: center;
+  white-space: nowrap;
+  opacity: 1;
+  color: #dae2d3;
+  min-height: 42px;
+  background: transparent;
+  gap: 0.6em;
+  text-transform: inherit;
+  position: relative;
+}
+body .mast .text-link {
+  max-width: 11vw;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+  line-height: 42px;
+}
+body .mast .navigation a {
+  height: auto;
+  padding: 0;
+}
+body .mast .navigation a:after {
+  display: none;
+}
+body .mast .navigation a:before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  background: var(--green);
+  height: 4px;
+  width: 4px;
+  left: -10px;
+  opacity: 0;
+  transition: opacity 0.24s;
+}
+body .mast .navigation a[aria-current]:before {
+  opacity: 1;
+}
+body .mast .navigation a[aria-current],
+body .mast .navigation a:hover,
+.mast .text-link:hover {
+  color: var(--green);
+}
+body .mast .access {
+  padding: 0 1.28em;
+  border: 1px solid #adff2f9c;
+  color: var(--green);
+  background: #aaff1606;
+  clip-path: none;
+  min-height: 0;
+  height: clamp(35px, 2.8vw, 54px);
+  cursor: pointer;
+}
+body .mast .access:before {
+  display: none;
+}
+body .mast .access:hover {
+  color: #040705;
+  background: var(--green);
+}
+body .menu-toggle {
+  display: none;
+}
+body #side,
+body #sound {
+  position: fixed;
+  writing-mode: vertical-rl;
+  right: calc(var(--edge) * 0.82);
+  transform: translateX(50%) rotate(180deg);
+  font-size: clamp(10px, 0.7vw, 14px);
+  font-weight: 400;
+  z-index: 7;
+  white-space: nowrap;
+}
+body #side {
+  top: 50%;
+  translate: 0 -50%;
+  color: #c3cdbd;
+  opacity: 0.66;
+  pointer-events: none;
+}
+body #sound {
+  bottom: max(24px, env(safe-area-inset-bottom));
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px;
+  opacity: 1;
+  color: #f4f8ee;
+  cursor: pointer;
+}
+body #sound svg {
+  width: 20px;
+  height: 10px;
+  overflow: visible;
+  margin: 5px -4px;
+  transform: rotate(90deg);
+  color: var(--green);
+}
+body #sound[aria-pressed="true"] [data-mode],
+body #sound:hover [data-mode] {
+  color: var(--green);
+}
+body #sound.waiting {
+  color: var(--green);
+  background: #14200c;
+  outline: 1px solid #b0fc3666;
+}
+.inner-page #sound[aria-pressed="true"] svg {
+  animation: eq 1s ease-in-out infinite alternate;
+}
+.inner-page #sound[aria-pressed="true"] path {
+  d: path("M1 5L4 5 6 1 9 9 12 2 15 7 17 5 19 5");
+}
+@keyframes eq {
+  to {
+    scale: 0.55 1;
+  }
+}
+body .inner-page .overlay,
+body .overlay {
+  border: 1px solid #6e815e;
+  background: #090e08;
+}
+body.inner-page .screen-title,
+body.inner-page .iq-panel h1,
+body.inner-page .organizer h2,
+body .overlay h2 {
+  font-family: Nohemi, Arial, sans-serif;
+  font-weight: 600;
+  letter-spacing: -0.032em;
+}
+body.inner-page .screen-title {
+  font-size: clamp(47px, 6.7vw, 130px);
+}
+body.inner-page .btn,
+body .overlay .btn {
+  font: 500 clamp(12px, 0.9vw, 17px)/1.3 var(--mono);
+  letter-spacing: 0.06em;
+  clip-path: none;
+}
+body.inner-page .btn:before,
+body .overlay .btn:before {
+  clip-path: none;
+}
+body.inner-page :is(a, button):focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+.inner-page .console {
+  padding-block: clamp(32px, 6vh, 95px);
+}
+.inner-page .iq-panel h1 {
+  font-size: clamp(58px, 6.25vw, 111px);
+}
+.inner-page .iq-account--compact h1 {
+  font-size: clamp(38px, 5vw, 84px);
+}
+body .wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 55;
+  pointer-events: none;
+  background: linear-gradient(90deg, #050804 0 95%, #adff2f 95.1%);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+body.leaving .wipe {
+  animation: transfer 0.2s steps(7) both;
+}
+@keyframes transfer {
+  from {
+    clip-path: polygon(0 0, 90% 0, 35% 32%, 99% 33%, 30% 42%, 85% 93%, 48% 100%, 0 100%);
+  }
+  to {
+    transform: scaleX(1.06);
+    clip-path: inset(0);
+  }
+}
+body:has(dialog[open]),
+body:has(dialog[open]) * {
+  cursor: auto !important;
+}
+body:has(dialog[open]) #cursor {
+  display: none;
+}
+body:has(dialog[open]) :is(button, a) {
+  cursor: pointer !important;
+}
+@media (max-width: 1130px) {
+  body .mast .navigation {
+    gap: 2.44vw;
+  }
+  body .mast .navigation a:before {
+    left: -8px;
+  }
+}
+@media (max-width: 900px) {
+  body .mast .mast-row {
+    gap: 3vw;
+  }
+  body .mast .entry-links {
+    margin-left: auto;
+    gap: 3vw;
+  }
+  body .mast .text-link {
+    max-width: 20vw;
+  }
+  body .mast .navigation {
+    position: absolute;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    top: 100%;
+    height: auto;
+    max-height: calc(100dvh - var(--header));
+    left: calc(-1 * var(--edge));
+    right: calc(-1 * var(--edge));
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    gap: 0;
+    padding: 10px 7vw 26px;
+    background: #050904;
+    border-bottom: 1px solid var(--green);
+    font: 600 23px/1 Nohemi;
+    overflow-y: auto;
+    transition:
+      opacity 0.22s,
+      transform 0.3s;
+    transform: translateY(-10px);
+  }
+  body .mast .navigation a {
+    min-height: 49px;
+    border-bottom: 1px solid #c0f79526;
+  }
+  body .mast.open .navigation {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+    box-shadow: 0 60vh 0 60vh #030702bc;
+  }
+  body .mast.open {
+    background: #050904;
+  }
+  body .mast .navigation a:before {
+    left: -11px;
+  }
+  body .menu-toggle {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 40px;
+    height: 44px;
+    align-items: center;
+    margin-right: -7px;
+  }
+  body .menu-toggle i {
+    width: 23px;
+    height: 2px;
+    background: #e9f7df;
+    transition: transform 0.3s;
+  }
+  .menu-toggle[aria-expanded="true"] i:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  .menu-toggle[aria-expanded="true"] i:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+  body .mast .access {
+    padding: 0 0.85em;
+  }
+  body.inner-page #side {
+    display: none;
+  }
+  body.inner-page .rankings .screen-title {
+    font-size: min(10.5vw, 76px);
+  }
+}
+@media (max-width: 768px) {
+  :root {
+    --edge: 16px;
+    --header: 66px;
+  }
+  body #side {
+    display: none;
+  }
+  body #sound {
+    bottom: max(16px, env(safe-area-inset-bottom));
+    right: 17px;
+    padding: 12px 11px;
+  }
+  .inner-page #sound {
+    right: 17px;
+    bottom: 19px;
+    background: #060b05eb;
+  }
+  .inner-page .iq-panel h1 {
+    font-size: clamp(42px, 11vw, 72px);
+  }
+  .inner-page .iq-account--compact h1 {
+    font-size: clamp(37px, 9.7vw, 65px);
+  }
+  body.inner-page .screen-title {
+    font-size: clamp(39px, 12vw, 72px);
+  }
+  body.inner-page .clue .btn {
+    font-size: 12px;
+  }
+  .inner-page .console {
+    width: 84%;
+    margin-left: 6%;
+  }
+  .inner-page .rankings,
+  .inner-page .contacts {
+    width: 85%;
+  }
+  .inner-page .iq-account {
+    padding-right: 10%;
+  }
+  body .mast .text-link {
+    max-width: 18vw;
+  }
+}
+@media (max-width: 370px) {
+  :root {
+    --edge: 13px;
+  }
+  body .mast .word-link {
+    width: 89px;
+  }
+  body .mast .entry-links {
+    gap: 2.3vw;
+  }
+  body .mast .text-link {
+    max-width: 17vw;
+  }
+  body .mast .access {
+    padding: 0 0.6em;
+  }
+  body .mast,
+  .entry-links {
+    font-size: 10px;
+  }
+}
+@media (max-height: 520px) {
+  body #side {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .wipe {
+    display: none;
+  }
+}
+
+body .mast .navigation a:hover,
+body .mast .text-link:hover {
+  color: var(--green);
+}

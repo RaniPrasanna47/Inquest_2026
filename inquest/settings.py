@@ -6,7 +6,10 @@ import dj_database_url
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 # Security
-DEBUG = "RENDER" not in os.environ
+DEBUG = os.environ.get(
+    "DEBUG",
+    "False" if os.environ.get("RENDER") else "True"
+).lower() == "true"
 
 SECRET_KEY = os.environ.get(
     "SECRET_KEY",
@@ -14,13 +17,20 @@ SECRET_KEY = os.environ.get(
 )
 
 if not DEBUG and SECRET_KEY == "local-development-key-change-before-deployment":
-    raise RuntimeError("Set SECRET_KEY in Render environment variables.")
+    raise RuntimeError("Set SECRET_KEY in your deployment environment variables.")
+ALLOWED_HOSTS = [
+    "127.0.0.1",
+    "localhost",
+    ".onrender.com",
+    ".vercel.app",
+]
 
-ALLOWED_HOSTS = ["127.0.0.1", "localhost"]
+CSRF_TRUSTED_ORIGINS = [
+    "https://*.onrender.com",
+    "https://*.vercel.app",
+]
 
 RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
-
-CSRF_TRUSTED_ORIGINS = []
 
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)

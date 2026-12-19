@@ -6,7 +6,7 @@ export const club = {
   intro:
     "We are the Web, Design and Creative Team at CCA, NIT Durgapur. We bring designers and developers together to build projects like Inquest.",
   about:
-    "At WDCT, a sketch can become a poster, a website or a typeface. Every open studio gives you a chance to test an idea and get a second pair of eyes on your work.",
+    "At WDCT, a sketch can become a poster, a website or a typeface. Every meet up gives you a chance to test an idea and get a second pair of eyes on your work.",
   notes: [
     "One typeface,\nthree weights,\na hundred voices",
     "Bring the draft\nyou nearly\nthrew away",
@@ -14,7 +14,6 @@ export const club = {
     "From a blank tab\nto a working\nprototype",
     "A print test\nin two colours",
     "A new alphabet\ndrawn by hand",
-    "Open studio\nbring a laptop\nor a sketchbook",
     "One poster\ntwelve columns",
   ],
   // Each line begins at the given column on a 12-column grid.
@@ -89,9 +88,9 @@ export const club = {
       "Bring a poster, a mark or a letterform. Pin it up, try a change in scale and compare two versions side by side.",
     ],
     [
-      "03",
-      "Open studio",
-      "Bring unfinished work or come to lend a hand. Each person gets a few minutes to show one decision they’re stuck on.",
-    ],
+  "03",
+  "Event management",
+  "From planning and coordination to on-ground execution, we bring events to life. We manage timelines, registrations, logistics and teamwork to create engaging experiences that run smoothly."
+],
   ],
 };

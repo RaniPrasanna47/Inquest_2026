@@ -7,7 +7,6 @@
       <a href="{% url 'home' %}#/" data-fx>Event</a>
       <a href="{% url 'home' %}#/club" data-fx>Club</a>
       <a data-destination="rankings" href="{% url 'leaderboard' %}" data-fx {% if current == 'leaderboard' %}aria-current="page"{% endif %}>Leaderboard</a>
-      <a data-destination="contacts" href="{% url 'contact' %}" data-fx {% if current == 'contact' %}aria-current="page"{% endif %}>Event Heads</a>
       {% endwith %}
     </nav>
     <div class="entry-links">

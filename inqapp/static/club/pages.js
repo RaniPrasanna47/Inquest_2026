@@ -113,12 +113,12 @@ function clubPage() {
   <section class="grid studio">
     <h2>About WDCT</h2>
     <p class="bodycopy">${esc(club.about)}</p>
-    <h2>What happens at an open studio?</h2>
+    <h2>What happens at WDCT?</h2>
     ${club.sessions
       .map(([n, heading, text]) => `<h3><small>${esc(n)}</small>${esc(heading)}</h3><p class="bodycopy">${esc(text)}</p>`)
       .join("")}
-  </section>
-  ${meetEventHeads()}`;
+    </section>`;
+  
 }
 function notice(privacy) {
   const link =

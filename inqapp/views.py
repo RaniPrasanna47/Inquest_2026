@@ -74,7 +74,8 @@ def question(request):
     )
 
     messages.success(request, "Correct answer!")
-  else: messages.error(request,"Try again.")
+  else:
+    messages.error(request, "Wrong answer! Try again.")
   return redirect("inquest")
  return render(request,"question.html",{"question":q,"completed":q is None,"level":len(solved)+1,"n":len(solved),"total":len(qs),"flash":""})
 def leaderboard(request):

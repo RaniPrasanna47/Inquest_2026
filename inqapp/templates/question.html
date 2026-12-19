@@ -14,6 +14,17 @@
       </div>
     {% else %}
       <h1 id="clue-title" class="screen-title">Level <span>{{ level|stringformat:"02d" }}</span>{% if total %}<small>/ {{ total|stringformat:"02d" }}</small>{% endif %}</h1>
+      {% if messages %}
+    {% for message in messages %}
+        <div
+            class="feedback{% if message.tags == 'error' %} negative{% endif %}"
+            role="{% if message.tags == 'error' %}alert{% else %}status{% endif %}"
+            data-cue="{% if message.tags == 'error' %}error{% else %}success{% endif %}"
+        >
+            {{ message }}
+        </div>
+    {% endfor %}
+{% endif %}
       {% if flash == 'Correct Answer' %}<div class="feedback" role="status" data-cue="success">Correct answer. Level unlocked.</div>{% endif %}
       {% if question.question %}<p class="riddle">{{ question.question|linebreaksbr }}</p>{% endif %}
       {% if question.image %}

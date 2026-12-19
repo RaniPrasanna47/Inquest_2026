@@ -1,0 +1,401 @@
+========== club.js ==========
+// Club details, home and mobile headlines, and open studio sessions.
+export const club = {
+  name: "WDCT",
+  subtitle: "web development & graphic design",
+  email: "", // Optional club inbox. When blank, contact routes to the supplied organizer profiles.
+  intro:
+    "We are the Web, Design and Creative Team at CCA, NIT Durgapur. We bring designers and developers together to build projects like Inquest.",
+  about:
+    "At WDCT, a sketch can become a poster, a website or a typeface. Every open studio gives you a chance to test an idea and get a second pair of eyes on your work.",
+  notes: [
+    "One typeface,\nthree weights,\na hundred voices",
+    "Bring the draft\nyou nearly\nthrew away",
+    "First in pencil,\nthen in pixels",
+    "From a blank tab\nto a working\nprototype",
+    "A print test\nin two colours",
+    "A new alphabet\ndrawn by hand",
+    "Open studio\nbring a laptop\nor a sketchbook",
+    "One poster\ntwelve columns",
+  ],
+  // Each line begins at the given column on a 12-column grid.
+  titles: {
+    home: [
+      ["Crack the clues.", 2],
+      ["Follow the trail.", 5],
+      ["Beat the clock.", 3],
+    ],
+    club: [
+      ["We make websites,", 3],
+      ["posters and", 7],
+      ["typefaces.", 4],
+    ],
+    about: [
+      ["A sketch.", 5],
+      ["A first draft.", 2],
+      ["A room full of", 4],
+      ["second opinions.", 1],
+    ],
+    contact: [
+      ["Want to join", 4],
+      ["or work on a", 2],
+      ["project with us?", 5],
+    ],
+    newsletter: [
+      ["New work", 5],
+      ["and open studio", 2],
+      ["dates.", 6],
+    ],
+    privacy: [
+      ["What stays", 4],
+      ["in your", 2],
+      ["browser?", 5],
+    ],
+  },
+  mobile: {
+    home: [
+      ["Crack the", 2],
+      ["clues.", 7],
+      ["Follow the trail.", 3],
+      ["Beat the clock.", 4],
+    ],
+    club: [
+      ["We make", 2],
+      ["websites,", 2],
+      ["posters and", 8],
+      ["typefaces.", 5],
+    ],
+    about: [
+      ["A sketch.", 6],
+      ["A first draft.", 2],
+      ["A room full", 8],
+      ["of second", 3],
+      ["opinions.", 2],
+    ],
+    contact: [
+      ["Want to join", 5],
+      ["or work on a", 2],
+      ["project with us?", 6],
+    ],
+  },
+  sessions: [
+    [
+      "01",
+      "Web development",
+      "Start with a working page. Pair up to try a new layout, wire up an interaction or see how a site behaves on a borrowed phone.",
+    ],
+    [
+      "02",
+      "Graphic design",
+      "Bring a poster, a mark or a letterform. Pin it up, try a change in scale and compare two versions side by side.",
+    ],
+    [
+      "03",
+      "Open studio",
+      "Bring unfinished work or come to lend a hand. Each person gets a few minutes to show one decision they’re stuck on.",
+    ],
+  ],
+};
+
+========== pages.js ==========
+import { club } from "./club.js?v=4";
+
+export const $ = (s) => document.querySelector(s);
+export const all = (s) => Array.from(document.querySelectorAll(s));
+export const page = $("#page");
+export const reduced = matchMedia("(prefers-reduced-motion:reduce)").matches;
+export const mobile = () => innerWidth <= 768;
+export const escapeHTML = (s) =>
+  String(s)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;");
+const esc = escapeHTML;
+const id = (one = club.name, two = club.subtitle) =>
+  `<div class="id">${esc(one)}<span>${esc(two)}</span></div>`;
+const cue = '<button class="hint" data-down>Scroll</button>';
+const button = (label, href, desc = "", arrow = "→", cls = "") =>
+  `<a class="button ${cls}" href="${esc(href)}"><span><span data-fx>${esc(label)}</span>${desc ? "<small>" + esc(desc) + "</small>" : ""}</span><b>${arrow}</b></a>`;
+
+export function resolve() {
+  const [, part] = location.hash.split("/");
+  if (part === "work") {
+    history.replaceState(history.state, "", "#/");
+    return "home";
+  }
+  return (
+    {
+      club: "club",
+      getintouch: "contact",
+      "privacy-policy": "privacy",
+      subscribe: "newsletter",
+      about: "about",
+      studio: "studio",
+      immersive: "immersive",
+    }[part] || "home"
+  );
+}
+
+export function setTitle(route) {
+  const h = page.querySelector(".hero h1");
+  if (!h) return;
+  const key = route === "studio" ? "about" : route;
+  const title = (mobile() && club.mobile[key]) || club.titles[key];
+  if (!title) return;
+  h.innerHTML = title
+    .map(([label, col]) => {
+      const t = 0.2 + (col - 1) * 0.06;
+      return `<span style="--col:${col};--start:${t};--end:${1 - t}"><em style="font-style:normal">${esc(label)}</em></span>`;
+    })
+    .join(" ");
+}
+
+function about() {
+  return `<section class="hero">${id()}<h1></h1>${cue}<p class="intro">${esc(club.about)}</p></section>
+  <section class="grid studio"><h2>What happens at an open studio?</h2>
+  ${club.sessions.map(([n, heading, text]) => `<h3><small>${n}</small>${esc(heading)}</h3><p class="bodycopy">${esc(text)}</p>`).join("")}
+  ${button("Get in touch", "#/getintouch")}</section>`;
+}
+function choices(title, values) {
+  return `<div class="micro">${title}<div role="group" aria-label="${title}" class="choices">${values.map((v) => `<button aria-pressed="false">${v}</button>`).join("")}</div></div>`;
+}
+function contact() {
+  return `<section class="hero">${id("get in touch", "membership and collaborations")}<h1></h1>
+    <div class="contact grid">
+      <div class="options">
+        ${choices("I'm interested in", ["Joining", "Web design", "Development", "Print", "Something else"])}
+        ${choices("When", ["This week", "Next month", "Just exploring"])}
+      </div>
+      <div class="email">
+        <a class="address" href="${club.email ? "mailto:" + esc(club.email) : "/contact-us/"}">${esc(club.email || "Meet the event heads")} <b>↗</b></a>
+        <p class="micro subject">Subject &nbsp;<span aria-live="polite">Hello</span></p>
+        <div class="actions">${button(club.email ? "Write to us" : "Draft email", "mailto:" + club.email + "?subject=Hello", club.email ? "opens a draft in your mail app" : "choose a recipient in your mail app", "↗", "write")}
+          <button class="button" id="copy"><span aria-live="polite">${club.email ? "Copy address" : "Copy subject"}</span><b>→</b></button>
+        </div>
+      </div>
+    </div></section>`;
+}
+function setupContact() {
+  all(".choices button").forEach(
+    (btn) =>
+      (btn.onclick = () => {
+        const down = btn.getAttribute("aria-pressed") === "true";
+        for (const b of btn.parentElement.children) b.setAttribute("aria-pressed", "false");
+        btn.setAttribute("aria-pressed", String(!down));
+        const selected = all(".choices [aria-pressed=true]").map((b) => b.textContent);
+        const subject = selected.join(" — ") || "Hello";
+        $(".subject span").textContent = subject;
+        $(".write").href =
+          "mailto:" +
+          club.email +
+          "?subject=" +
+          encodeURIComponent(subject) +
+          "&body=" +
+          encodeURIComponent("Hi " + club.name + ",\n\n");
+        if (club.email) $(".address").href = $(".write").href;
+      }),
+  );
+  $("#copy").onclick = async () => {
+    const lbl = $("#copy span");
+    try {
+      await navigator.clipboard.writeText(club.email || $(".subject span").textContent);
+      lbl.textContent = "Copied";
+    } catch {
+      const range = document.createRange();
+      range.selectNodeContents(club.email ? $(".address").firstChild : $(".subject span"));
+      getSelection().removeAllRanges();
+      getSelection().addRange(range);
+      lbl.textContent = "Select and copy";
+    }
+    setTimeout(() => (lbl.textContent = club.email ? "Copy address" : "Copy subject"), 2000);
+  };
+}
+function notice(privacy) {
+  const link =
+    "mailto:" +
+    club.email +
+    "?subject=" +
+    encodeURIComponent("Club newsletter") +
+    "&body=" +
+    encodeURIComponent("Hi " + club.name + ",\n\nPlease add me to the club newsletter.\n");
+  return `<section class="hero">${id(privacy ? "privacy policy" : "newsletter", club.name)}<h1></h1>
+    <div class="notice">${
+      privacy
+        ? "<p>The local preview keeps practice progress in a session cookie and remembers your sound choice in this tab. It uses fictional accounts and has no tracking scripts. Email drafts open in your mail app. You choose the recipient and whether to send.</p>" +
+          button("Back to main", "#/")
+        : !club.email
+          ? "<p>Want news about Inquest and upcoming studio sessions? Ask the event heads where to follow club announcements.</p>" +
+            button("Meet the organizers", "/contact-us/")
+          : "<p>Get new projects and invitations to open studio sessions. Request a place on the mailing list by email.</p>" +
+            button("Request updates", link, "opens a draft in your mail app", "↗")
+    }</div></section>`;
+}
+
+export function build(route) {
+  document.body.dataset.page = route;
+  document.body.classList.toggle("scrollable", ["about", "studio"].includes(route));
+  page.innerHTML = {
+    home: () => $("#stage").innerHTML,
+    club: () =>
+      `<section class="hero">${id()}<h1></h1><span class="hint">Hold to breathe in, release</span><p class="intro">${esc(club.intro)}</p></section>`,
+    about,
+    studio: about,
+    contact,
+    privacy: () => notice(true),
+    newsletter: () => notice(false),
+    immersive: () => "",
+  }[route]();
+  if (route === "contact") setupContact();
+  const down = $("[data-down]");
+  if (down)
+    down.onclick = () =>
+      page.scrollTo({
+        top: $(".hero").offsetHeight,
+        behavior: reduced ? "instant" : "smooth",
+      });
+  setTitle(route);
+  const titles = {
+    home: "INQUEST / Online treasure hunt",
+    club: club.subtitle,
+    contact: "Get in touch",
+    newsletter: "Newsletter",
+    privacy: "Privacy policy",
+  };
+  document.title = (titles[route] || route[0].toUpperCase() + route.slice(1)) + " · " + club.name;
+  page.scrollTop = route === "studio" ? $(".hero").offsetHeight : 0;
+  for (const link of all("nav a")) {
+    if (link.hash && link.hash === (location.hash || "#/")) link.setAttribute("aria-current", "page");
+    else link.removeAttribute("aria-current");
+  }
+}
+
+========== main.js route handling ==========
+      heading.normalize();
+      return;
+    }
+    const next = Math.floor(t * 16);
+    if (next !== frame) {
+      frame = next;
+      const text = decode(label, t, 1.6).replace(/\s/g, "");
+      letters.forEach((el, i) => { el.dataset.letter = text[i]; });
+    }
+    requestAnimationFrame(update);
+  }
+  update();
+}
+function mount(route, initial = false, doc = null) {
+  clearNotes();
+  state.route = route;
+  cancelScroll();
+  state.idle = route === "immersive";
+  body.classList.toggle("idle", state.idle);
+  ui.inert = state.idle;
+  stopPortrait?.();
+  stopPortrait = null;
+  state.interior = isInner(route);
+  updateView(route, doc);
+  if (!state.interior) {
+    build(route);
+    count();
+    document.fonts.ready.then(measure);
+  } else {
+    stopPortrait = showPortrait(page);
+    document.dispatchEvent(new Event("inquest:account"));
+    if (motion) animateHeading(page.querySelector("h1"));
+  }
+  page.classList.remove("changing");
+  if (!page.querySelector('[aria-invalid="true"]')) page.focus({ preventScroll: true });
+  measure();
+  viewStart = now() + (initial && motion ? 1.05 : 0);
+  nextGlitch = viewStart + 6;
+  glitchAt = -100;
+  nextNote = viewStart + 1.37;
+  leaving = 0;
+  previousInput = now();
+  sound.setScene(route === "studio" ? "about" : route);
+  const delay = initial ? 1.15 : 0.22;
+  if (motion) {
+    const parts = state.interior
+      ? "#main .eyebrow,.iq-operative,.iq-demo,.iq-form,.iq-switch,.subcopy,.organizer,.player-count,.rankings table,.pager"
+      : ".id,.intro,.hint,.counter,.event-actions,.contact,.notice,.studio";
+    all(parts).forEach((el, i) => {
+      el.animate(
+        [
+          { opacity: 0, transform: "translateY(15px)" },
+          { opacity: getComputedStyle(el).opacity, transform: "none" },
+        ],
+        {
+          duration: 820,
+          delay: (delay + 0.09 * i) * 1000,
+          easing: "cubic-bezier(.16,1,.3,1)",
+          fill: "backwards",
+        },
+      );
+    });
+    if (initial) {
+      all("header,#sound,#side").forEach((el) =>
+        el.animate([{ opacity: 0 }, { opacity: getComputedStyle(el).opacity }], {
+          delay: 1310,
+          duration: 600,
+          fill: "backwards",
+        }),
+      );
+      all("nav a").forEach((el, i) => scramble(el, 1.34 + (i % 4) * 0.082, 0.65));
+    }
+  }
+}
+function enter(withSound = true, direct = false) {
+  if (entered) return;
+  entered = true;
+  started = last = now();
+  if (direct) resumeSound();
+  else setSound(withSound);
+  pointer.x = pointer.y = pointer.speed = 0;
+
+========== scene.js routes ==========
+import * as shaders from "./shaders.js?v=5";
+
+export const clamp = (x, min = 0, max = 1) => Math.min(max, Math.max(min, x));
+export const mix = (a, b, t) => a + (b - a) * t;
+
+// Repeatable particle coordinates keep the field stable through resizes.
+// Each prefix of this array samples the whole surface, even on a small phone.
+function seeds() {
+  let seed = 128;
+  const rand = () => (seed = (Math.imul(1664525, seed) + 1013904223) >>> 0) / 4294967296;
+  const data = new Float32Array(96000 * 4);
+  for (let i = 0; i < data.length; i += 4) {
+    data[i] = rand();
+    data[i + 1] = rand();
+    data[i + 2] = rand() * 2 - 1;
+    data[i + 3] = rand();
+  }
+  return data;
+}
+const views = { home: 0, club: 2.65, about: -1.04, studio: -1.04, contact: 1.35,
+  newsletter: -2, privacy: 2, hunt: -0.45, rankings: 0.93, contacts: 2.83, account: -2.74, login: -2.74, signup: -2.26 };
+
+function link(gl, vs, fs) {
+  const program = gl.createProgram();
+  for (const [type, src] of [
+    [gl.VERTEX_SHADER, vs],
+    [gl.FRAGMENT_SHADER, fs],
+  ]) {
+    const shader = gl.createShader(type);
+    gl.shaderSource(shader, src);
+    gl.compileShader(shader);
+    if (!gl.getShaderParameter(shader, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(shader));
+    gl.attachShader(program, shader);
+    gl.deleteShader(shader);
+  }
+  gl.linkProgram(program);
+  if (!gl.getProgramParameter(program, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(program));
+  const locations = new Map();
+  return {
+    use: () => gl.useProgram(program),
+    set(name, ...args) {
+      if (!locations.has(name)) locations.set(name, gl.getUniformLocation(program, name));
+      gl["uniform" + args.length + "f"](locations.get(name), ...args);
+    },
+  };

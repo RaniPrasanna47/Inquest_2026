@@ -23,11 +23,13 @@ ALLOWED_HOSTS = [
     "localhost",
     ".onrender.com",
     ".vercel.app",
+    ".ccanitd.in",
 ]
 
 CSRF_TRUSTED_ORIGINS = [
     "https://*.onrender.com",
     "https://*.vercel.app",
+    "https://inquest.ccanitd.in",
 ]
 
 RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
